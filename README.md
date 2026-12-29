@@ -6,6 +6,8 @@ Free and open source (MIT). It needs only `hmp-core` and `hmp-lib`. Questions an
 
 ![The menu](docs/menu.webp)
 
+The entries in the picture are only an example. The menu is yours to fill: put in whatever you want, with your own names, icons, commands and submenus.
+
 - Hold **B** to keep it open and click an entry; letting go closes it. Set `"hold": false` to open and close it with a press instead. Players can change the key on the game's Controls page.
 - An entry's number works too (1 to 8, clockwise from the top). The centre and the right mouse button go back; `Esc` or a click outside close it.
 - Entries can be kept for the staff, a job or a house, and are hidden when the script they need is not installed.
