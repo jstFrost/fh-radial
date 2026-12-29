@@ -1,0 +1,5 @@
+The icons in icons.js are from Game-icons, https://game-icons.net
+by Lorc, Delapouite and contributors (https://github.com/game-icons/icons), as packaged in @iconify-json/game-icons 1.2.4.
+Licence: Creative Commons Attribution 3.0, https://creativecommons.org/licenses/by/3.0/
+Changes: a selection of the icons, coloured by the menu's stylesheet.
+If you share this resource, keep this file with it.

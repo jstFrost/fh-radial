@@ -1,0 +1,38 @@
+/* They have a few Greek signs, not the alphabet: Greek is all written with the next font. */
+@font-face { font-family: Cinzel; src: url(fonts/Cinzel-Variable.ttf); font-weight: 400 900; unicode-range: U+0-36F, U+1E00-1EFF, U+2000-22FF; }
+@font-face { font-family: Spectral; src: url(fonts/Spectral-Regular.ttf); unicode-range: U+0-36F, U+1E00-1EFF, U+2000-22FF; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: transparent; user-select: none; cursor: default; }
+body { display: grid; place-items: center; background: radial-gradient(circle, rgba(5,6,8,.65), rgba(5,6,8,.45) 24vh, rgba(5,6,8,.1) 37vh, transparent 47vh); animation: dim .14s ease-out; }
+@keyframes dim { from { opacity: 0; } }
+#menu { width: min(52vh, 94vw); aspect-ratio: 1; overflow: visible; }
+.disc { fill: url(#night); stroke: url(#brass); stroke-width: 2.6; filter: drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
+.hair { fill: none; stroke: #dfc17b; stroke-width: .8; opacity: .45; }
+.ticks { fill: none; stroke: #dfc17b; stroke-width: 6; opacity: .5; }
+.well { fill: #0f1114; }
+.brass { fill: url(#brass); }
+/* The ring turns into place when it opens; the medallions stay upright. */
+#ring { animation: turn .32s cubic-bezier(.2,.7,.2,1); }
+@keyframes turn { from { opacity: 0; transform: rotate(-24deg); } }
+.item > g { animation: come .2s cubic-bezier(.2,.7,.2,1) backwards; }
+@keyframes come { from { opacity: 0; transform: scale(.8); } }
+.item text { text-anchor: middle; font: 600 12.5px Cinzel, "Palatino Linotype", Georgia, serif; letter-spacing: .03em; fill: #e9dcc0; }
+.item .icon { color: #dfc17b; }
+.item .halo { fill: url(#halo); opacity: 0; transition: opacity .1s; }
+.item .dots { fill: #dfc17b; }
+.item.on .halo { opacity: 1; }
+.item.on .disc { fill: url(#lit); stroke-width: 3.4; }
+.item.on .hair { opacity: .9; }
+.item.on text { fill: #fff3d0; }
+.item.on .icon { color: #fff0c4; }
+#hand { transition: transform .13s cubic-bezier(.2,.7,.2,1), opacity .1s; opacity: 0; }
+#hand.on { opacity: 1; }
+#hub .disc { stroke-width: 3; }
+#arrow { fill: none; stroke: #dfc17b; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#hub.on .disc { fill: url(#lit); }
+#hub.on #arrow { stroke: #fff0c4; }
+#title, #about { text-anchor: middle; }
+#title { font: 600 17px Cinzel, "Palatino Linotype", Georgia, serif; fill: #f6e7c1; }
+#about { font: 13.5px Spectral, "Palatino Linotype", Georgia, serif; fill: #bfb6a4; }
+@media (prefers-reduced-motion: reduce) { *, body { animation: none !important; transition: none !important; } }
