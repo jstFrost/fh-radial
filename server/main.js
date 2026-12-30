@@ -97,9 +97,11 @@ from("choose", async (player, raw) => {
   else if (entry.event) Events.emit(entry.event, player, entry.data);
 });
 
+// The "admin" group, or whoever may change stats in afk-adminmenu.
+const isStaff = async (player) => { try { if (await core.groups.has(player, "admin", 0) === true) return true; } catch (_) {} try { return await Imports.get("afk-adminmenu").admin.can(player, "stats") === true; } catch (_) { return false; } };
 Events.on("chatCommand", async (player, _message, word, args) => {
   if (!player || String(word || "").toLowerCase().replace(/^\//, "") !== "radial") return;
-  if (!(await attempt("Staff", () => core.groups.has(player, "admin", 0)))) return player.sendChat("[radial] You do not have permission to do that.");
+  if (!(await isStaff(player))) return player.sendChat("[radial] You do not have permission to do that.");
   if (String((args || [])[0] || "").toLowerCase() !== "reload") return player.sendChat("[radial] /radial reload reads data/fh-radial.json again.");
   const fine = load();
   if (fine) for (const one of PlayerManager.getAll()) greet(one);

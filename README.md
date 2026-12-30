@@ -18,7 +18,7 @@ The entries in the picture are only an example. The menu is yours to fill: put i
 
 1. Put the `fh-radial` folder in the server's `resources` folder.
 2. Start the server. `data/fh-radial.json` is made the first time, with entries for the inventory, the emotes, the house points, reports (`fh-adminmenu`) and the staff menu.
-3. Change that file as you like, then type `/radial reload` in the game (group `admin`), or restart the server.
+3. Change that file as you like, then type `/radial reload` in the game (group `admin`, or an `admin` or `owner` of `afk-adminmenu`), or restart the server.
 
 ## Settings
 
